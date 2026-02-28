@@ -1,0 +1,16 @@
+{
+    "name": "ciphersqlstudio",
+    "version": "1.0.0",
+    "description": "Browser-based SQL learning platform with Monaco Editor and AI hints",
+    "private": true,
+    "scripts": {
+        "dev:backend": "cd backend && npm run dev",
+        "dev:frontend": "cd frontend && npm run dev",
+        "seed": "cd backend && npm run seed",
+        "install:all": "npm install --prefix backend && npm install --prefix frontend",
+        "docker:up": "docker-compose up --build",
+        "docker:dev": "docker-compose -f docker-compose.dev.yml up -d",
+        "docker:down": "docker-compose down",
+        "docker:reset": "docker-compose down -v && docker-compose up --build"
+    }
+}

@@ -1,0 +1,218 @@
+// =============================================================
+// CipherSQLStudio – Global Styles
+// =============================================================
+
+@use './variables' as *;
+@use './mixins' as *;
+
+// Google Fonts
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+// --- Reset & Base ---
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: $font-family-base;
+    font-size: $font-size-base;
+    font-weight: $font-weight-normal;
+    line-height: $line-height-base;
+    color: $color-text-primary;
+    background-color: $color-bg-primary;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    @include scrollbar-thin;
+}
+
+#root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+// --- Typography ---
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: $font-weight-bold;
+    line-height: $line-height-tight;
+    color: $color-text-primary;
+}
+
+p {
+    line-height: $line-height-relaxed;
+}
+
+a {
+    color: $color-accent-blue;
+    text-decoration: none;
+    transition: color $transition-fast;
+
+    &:hover {
+        color: lighten($color-accent-blue, 10%);
+    }
+}
+
+code,
+pre {
+    font-family: $font-family-mono;
+}
+
+// --- Utility Classes ---
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+.text-gradient {
+    @include gradient-text;
+}
+
+.text-gradient--purple {
+    @include gradient-text(linear-gradient(135deg, $color-accent-purple, $color-accent-cyan));
+}
+
+// --- Loading Spinner ---
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+@keyframes glowPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 24px rgba(59, 130, 246, 0.6);
+    }
+}
+
+// --- Skeleton Loading ---
+.skeleton {
+    background: linear-gradient(90deg,
+            $color-bg-card 0%,
+            $color-bg-elevated 50%,
+            $color-bg-card 100%);
+    background-size: 1000px 100%;
+    animation: shimmer 1.5s infinite linear;
+    border-radius: $radius-md;
+}
+
+// --- Scrollbar ---
+* {
+    @include scrollbar-thin;
+}
+
+// --- Toast Notification ---
+.toast {
+    position: fixed;
+    top: $spacing-6;
+    right: $spacing-6;
+    z-index: $z-toast;
+    padding: $spacing-4 $spacing-6;
+    border-radius: $radius-lg;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    animation: slideInRight $transition-base;
+    max-width: 360px;
+
+    &--success {
+        background: rgba(16, 185, 129, 0.15);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        color: #6ee7b7;
+    }
+
+    &--error {
+        background: rgba(239, 68, 68, 0.15);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        color: #fca5a5;
+    }
+
+    &--info {
+        background: rgba(59, 130, 246, 0.15);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        color: #93c5fd;
+    }
+}

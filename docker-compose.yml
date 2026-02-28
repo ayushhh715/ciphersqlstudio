@@ -1,0 +1,133 @@
+# ===================================================
+# CipherSQLStudio – Docker Compose (Production)
+# One command to run the entire stack:
+#   docker-compose up --build
+# ===================================================
+
+version: '3.9'
+
+services:
+  # ─── PostgreSQL (Sandbox DB) ─────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: ciphersql_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${PG_USER:-postgres}
+      POSTGRES_PASSWORD: ${PG_PASSWORD:-postgres}
+      POSTGRES_DB: ${PG_DATABASE:-ciphersql_sandbox}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${PG_USER:-postgres} -d ${PG_DATABASE:-ciphersql_sandbox}" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - cipher_network
+
+  # ─── MongoDB (Persistence DB) ────────────────────
+  mongodb:
+    image: mongo:7-jammy
+    container_name: ciphersql_mongodb
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    ports:
+      - "27017:27017"
+    healthcheck:
+      test: [ "CMD", "mongosh", "--eval", "db.adminCommand('ping')" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - cipher_network
+
+  # ─── Backend (Node.js/Express) ───────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ciphersql_backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      PG_HOST: postgres
+      PG_PORT: 5432
+      PG_USER: ${PG_USER:-postgres}
+      PG_PASSWORD: ${PG_PASSWORD:-postgres}
+      PG_DATABASE: ${PG_DATABASE:-ciphersql_sandbox}
+      MONGO_URI: mongodb://mongodb:27017/ciphersqlstudio
+      JWT_SECRET: ${JWT_SECRET:-ciphersql_jwt_secret_change_me_in_production}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      FRONTEND_URL: http://localhost:80
+    ports:
+      - "5000:5000"
+    networks:
+      - cipher_network
+    healthcheck:
+      test: [ "CMD-SHELL", "wget -qO- http://localhost:5000/api/health || exit 1" ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  # ─── Seed Runner (runs once, then exits) ─────────
+  seed:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ciphersql_seed
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      NODE_ENV: development
+      PG_HOST: postgres
+      PG_PORT: 5432
+      PG_USER: ${PG_USER:-postgres}
+      PG_PASSWORD: ${PG_PASSWORD:-postgres}
+      PG_DATABASE: ${PG_DATABASE:-ciphersql_sandbox}
+      MONGO_URI: mongodb://mongodb:27017/ciphersqlstudio
+      JWT_SECRET: ${JWT_SECRET:-ciphersql_jwt_secret_change_me_in_production}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    command: [ "node", "src/scripts/seed.js" ]
+    networks:
+      - cipher_network
+    restart: "no"
+
+  # ─── Frontend (React + Nginx) ────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ciphersql_frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "80:80"
+    networks:
+      - cipher_network
+
+# ─── Volumes ──────────────────────────────────────
+volumes:
+  postgres_data:
+    name: ciphersql_postgres_data
+  mongo_data:
+    name: ciphersql_mongo_data
+
+# ─── Network ──────────────────────────────────────
+networks:
+  cipher_network:
+    name: cipher_network
+    driver: bridge

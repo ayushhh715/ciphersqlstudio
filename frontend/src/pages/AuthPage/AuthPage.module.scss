@@ -1,0 +1,154 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+// =============================================================
+// Auth Pages (Login / Register)
+// Mobile-first centered card layout
+// =============================================================
+
+.page {
+    @include flex-center;
+    min-height: calc(100vh - 64px);
+    padding: $spacing-6 $spacing-4;
+    position: relative;
+    overflow: hidden;
+}
+
+.glow {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 400px;
+    background: $gradient-glow;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.card {
+    position: relative;
+    z-index: 1;
+    @include card-base;
+    padding: $spacing-8;
+    width: 100%;
+    max-width: 420px;
+    animation: fadeInUp 0.4s ease;
+
+    @include respond-to(tablet) {
+        padding: $spacing-10;
+    }
+
+    &__header {
+        @include flex-column;
+        align-items: center;
+        text-align: center;
+        gap: $spacing-2;
+        margin-bottom: $spacing-6;
+    }
+
+    &__icon {
+        font-size: 2.5rem;
+        margin-bottom: $spacing-2;
+    }
+
+    &__title {
+        font-size: $font-size-xl;
+        font-weight: $font-weight-bold;
+        color: $color-text-primary;
+    }
+
+    &__subtitle {
+        font-size: $font-size-sm;
+        color: $color-text-secondary;
+    }
+
+    &__footer {
+        text-align: center;
+        margin-top: $spacing-5;
+        font-size: $font-size-sm;
+        color: $color-text-muted;
+
+        &__link {
+            color: $color-accent-blue;
+            font-weight: $font-weight-semibold;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+}
+
+// --- Form ---
+.form {
+    @include flex-column;
+    gap: $spacing-5;
+
+    &__group {
+        @include flex-column;
+        gap: $spacing-2;
+    }
+
+    &__label {
+        font-size: $font-size-sm;
+        font-weight: $font-weight-medium;
+        color: $color-text-secondary;
+    }
+
+    &__input {
+        @include input-base;
+        padding: $spacing-3 $spacing-4;
+        height: 44px;
+        font-size: $font-size-base;
+        border-radius: $radius-md;
+        transition: all $transition-fast;
+
+        // Touch-friendly on mobile
+        @media (pointer: coarse) {
+            height: 48px;
+        }
+    }
+}
+
+// --- Error Banner ---
+.error__banner {
+    padding: $spacing-3 $spacing-4;
+    background: rgba($color-accent-red, 0.1);
+    border: 1px solid rgba($color-accent-red, 0.25);
+    border-radius: $radius-md;
+    color: lighten($color-accent-red, 15%);
+    font-size: $font-size-sm;
+    margin-bottom: $spacing-4;
+    animation: fadeIn 0.2s ease;
+}
+
+// --- Submit Button ---
+.submit__btn {
+    @include btn-base;
+    @include shine-effect;
+    width: 100%;
+    padding: $spacing-4;
+    font-size: $font-size-base;
+    font-weight: $font-weight-bold;
+    color: white;
+    background: $gradient-primary;
+    border-radius: $radius-md;
+    margin-top: $spacing-2;
+    height: 48px;
+
+    &:hover:not(:disabled) {
+        box-shadow: $shadow-glow;
+        transform: translateY(-1px);
+    }
+
+    &:active:not(:disabled) {
+        transform: translateY(0);
+    }
+
+    // Touch-friendly
+    @media (pointer: coarse) {
+        min-height: 52px;
+    }
+}

@@ -1,0 +1,211 @@
+// =============================================================
+// CipherSQLStudio – SCSS Mixins
+// =============================================================
+
+@use './variables' as *;
+
+// --- Responsive Breakpoints (mobile-first) ---
+@mixin respond-to($breakpoint) {
+    @if $breakpoint ==mobile {
+        @media (min-width: $bp-mobile) {
+            @content;
+        }
+    }
+
+    @else if $breakpoint ==tablet {
+        @media (min-width: $bp-tablet) {
+            @content;
+        }
+    }
+
+    @else if $breakpoint ==laptop {
+        @media (min-width: $bp-laptop) {
+            @content;
+        }
+    }
+
+    @else if $breakpoint ==desktop {
+        @media (min-width: $bp-desktop) {
+            @content;
+        }
+    }
+}
+
+// --- Flexbox Utilities ---
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@mixin flex-start {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+@mixin flex-column {
+    display: flex;
+    flex-direction: column;
+}
+
+// --- Glassmorphism Card ---
+@mixin glass-card($blur: 12px, $opacity: 0.1) {
+    background: rgba(255, 255, 255, $opacity);
+    backdrop-filter: blur($blur);
+    -webkit-backdrop-filter: blur($blur);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+// --- Gradient Text ---
+@mixin gradient-text($gradient: $gradient-primary) {
+    background: $gradient;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+// --- Scroll Container ---
+@mixin scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: $color-border transparent;
+
+    &::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: $color-border;
+        border-radius: $radius-full;
+
+        &:hover {
+            background: $color-text-muted;
+        }
+    }
+}
+
+// --- Truncate Text ---
+@mixin text-truncate($lines: 1) {
+    @if $lines ==1 {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    @else {
+        display: -webkit-box;
+        -webkit-line-clamp: $lines;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+}
+
+// --- Animated Glow Border ---
+@mixin glow-border($color: $color-accent-blue) {
+    position: relative;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        padding: 1px;
+        background: linear-gradient(135deg, $color, transparent 60%);
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+    }
+}
+
+// --- Button Base ---
+@mixin btn-base {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-2;
+    border: none;
+    border-radius: $radius-md;
+    font-family: $font-family-base;
+    font-weight: $font-weight-semibold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all $transition-base;
+    outline: none;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+}
+
+// --- Card Base ---
+@mixin card-base {
+    background: $color-bg-card;
+    border: 1px solid $color-border;
+    border-radius: $radius-lg;
+    transition: border-color $transition-base, box-shadow $transition-base;
+}
+
+// --- Input Base ---
+@mixin input-base {
+    width: 100%;
+    background: $color-bg-input;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    color: $color-text-primary;
+    font-family: $font-family-base;
+    font-size: $font-size-sm;
+    transition: border-color $transition-fast, box-shadow $transition-fast;
+    outline: none;
+
+    &::placeholder {
+        color: $color-text-muted;
+    }
+
+    &:focus {
+        border-color: $color-border-focus;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+}
+
+// --- Shine Animation ---
+@mixin shine-effect {
+    position: relative;
+    overflow: hidden;
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -60%;
+        width: 40%;
+        height: 200%;
+        background: linear-gradient(to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.06) 50%,
+                rgba(255, 255, 255, 0) 100%);
+        transform: skewX(-20deg);
+        transition: left $transition-slow;
+        pointer-events: none;
+    }
+
+    &:hover::after {
+        left: 120%;
+    }
+}

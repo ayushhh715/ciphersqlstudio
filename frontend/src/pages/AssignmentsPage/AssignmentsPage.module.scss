@@ -1,0 +1,395 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+// =============================================================
+// Assignments Page Styles (BEM + SCSS)
+// Mobile-first: 320px → 641px → 1024px → 1281px
+// =============================================================
+
+.page {
+    min-height: calc(100vh - 64px);
+}
+
+// --- Hero Section ---
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: $spacing-12 $spacing-4 $spacing-8;
+    background: $gradient-hero;
+    border-bottom: 1px solid $color-border;
+
+    @include respond-to(tablet) {
+        padding: $spacing-16 $spacing-8 $spacing-12;
+    }
+
+    &__glow {
+        position: absolute;
+        top: -50%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 800px;
+        height: 600px;
+        background: $gradient-glow;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    &__content {
+        position: relative;
+        z-index: 1;
+        max-width: 700px;
+        margin: 0 auto;
+        text-align: center;
+        @include flex-column;
+        align-items: center;
+        gap: $spacing-5;
+    }
+
+    &__badge {
+        display: inline-flex;
+        align-items: center;
+        gap: $spacing-2;
+        padding: $spacing-2 $spacing-4;
+        background: rgba($color-accent-blue, 0.12);
+        border: 1px solid rgba($color-accent-blue, 0.25);
+        border-radius: $radius-full;
+        color: $color-accent-blue;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-semibold;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        animation: fadeIn 0.4s ease;
+    }
+
+    &__title {
+        font-size: $font-size-2xl;
+        font-weight: $font-weight-bold;
+        line-height: $line-height-tight;
+        animation: fadeInUp 0.5s ease;
+
+        @include respond-to(tablet) {
+            font-size: $font-size-3xl;
+        }
+
+        @include respond-to(laptop) {
+            font-size: $font-size-4xl;
+        }
+    }
+
+    &__subtitle {
+        color: $color-text-secondary;
+        font-size: $font-size-base;
+        max-width: 500px;
+        animation: fadeInUp 0.6s ease;
+
+        @include respond-to(tablet) {
+            font-size: $font-size-md;
+        }
+    }
+
+    &__search {
+        position: relative;
+        width: 100%;
+        max-width: 520px;
+        animation: fadeInUp 0.7s ease;
+
+        &__icon {
+            position: absolute;
+            left: $spacing-4;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: $font-size-base;
+            pointer-events: none;
+        }
+
+        &__input {
+            @include input-base;
+            padding: $spacing-4 $spacing-4 $spacing-4 $spacing-10;
+            font-size: $font-size-base;
+            border-radius: $radius-xl;
+            background: rgba($color-bg-input, 0.8);
+            border: 1px solid rgba($color-border, 0.8);
+            height: 52px;
+
+            &:focus {
+                border-color: $color-border-focus;
+                box-shadow: 0 0 0 3px rgba($color-accent-blue, 0.15), $shadow-glow;
+            }
+        }
+    }
+}
+
+// --- Filters ---
+.filters {
+    padding: $spacing-4 $spacing-4;
+    background: rgba($color-bg-secondary, 0.8);
+    border-bottom: 1px solid $color-border;
+    backdrop-filter: blur(8px);
+
+    @include respond-to(tablet) {
+        padding: $spacing-4 $spacing-8;
+    }
+
+    &__container {
+        @include flex-start;
+        gap: $spacing-4;
+        max-width: 1440px;
+        margin: 0 auto;
+        flex-wrap: wrap;
+    }
+
+    &__label {
+        color: $color-text-muted;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-medium;
+        white-space: nowrap;
+    }
+
+    &__buttons {
+        @include flex-start;
+        gap: $spacing-2;
+        flex-wrap: wrap;
+    }
+
+    &__btn {
+        @include btn-base;
+        padding: $spacing-2 $spacing-4;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-semibold;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: $color-text-muted;
+        background: transparent;
+        border: 1px solid $color-border;
+        border-radius: $radius-full;
+        min-height: 34px;
+
+        &:hover {
+            color: $color-text-primary;
+            border-color: $color-text-muted;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        &--active {
+            color: $color-accent-blue;
+            border-color: $color-accent-blue;
+            background: rgba($color-accent-blue, 0.1);
+        }
+    }
+
+    &__count {
+        margin-left: auto;
+        color: $color-text-muted;
+        font-size: $font-size-sm;
+    }
+}
+
+// --- Content Area ---
+.content {
+    padding: $spacing-8 $spacing-4;
+
+    @include respond-to(tablet) {
+        padding: $spacing-8 $spacing-8;
+    }
+}
+
+.grid {
+    &__container {
+        max-width: 1440px;
+        margin: 0 auto;
+    }
+
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-5;
+
+    @include respond-to(tablet) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to(laptop) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    @include respond-to(desktop) {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    &__item {
+        animation: fadeInUp 0.4s ease both;
+    }
+}
+
+// --- Assignment Card (BEM) ---
+.card {
+    @include card-base;
+    @include shine-effect;
+    padding: $spacing-6;
+    cursor: pointer;
+    @include flex-column;
+    gap: $spacing-4;
+    height: 100%;
+    min-height: 200px;
+    transition: all $transition-base;
+
+    &:hover,
+    &:focus {
+        border-color: rgba($color-accent-blue, 0.4);
+        box-shadow: $shadow-glow;
+        transform: translateY(-2px);
+        outline: none;
+    }
+
+    &__header {
+        @include flex-between;
+    }
+
+    &__topic__icon {
+        font-size: $font-size-xl;
+        color: $color-accent-blue;
+        font-family: $font-family-mono;
+        @include gradient-text;
+    }
+
+    &__difficulty {
+        @include flex-start;
+        gap: $spacing-1;
+        padding: $spacing-1 $spacing-3;
+        border-radius: $radius-full;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-semibold;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+
+        &--easy {
+            color: $color-easy;
+            background: rgba($color-easy, 0.12);
+            border: 1px solid rgba($color-easy, 0.25);
+        }
+
+        &--medium {
+            color: $color-medium;
+            background: rgba($color-medium, 0.12);
+            border: 1px solid rgba($color-medium, 0.25);
+        }
+
+        &--hard {
+            color: $color-hard;
+            background: rgba($color-hard, 0.12);
+            border: 1px solid rgba($color-hard, 0.25);
+        }
+    }
+
+    &__title {
+        font-size: $font-size-md;
+        font-weight: $font-weight-bold;
+        color: $color-text-primary;
+        line-height: $line-height-tight;
+        @include text-truncate(2);
+    }
+
+    &__description {
+        color: $color-text-secondary;
+        font-size: $font-size-sm;
+        line-height: $line-height-relaxed;
+        @include text-truncate(3);
+        flex: 1;
+    }
+
+    &__footer {
+        @include flex-between;
+        margin-top: auto;
+        padding-top: $spacing-4;
+        border-top: 1px solid $color-border;
+    }
+
+    &__tags {
+        @include flex-start;
+        gap: $spacing-2;
+        flex-wrap: wrap;
+    }
+
+    &__topic {
+        padding: $spacing-1 $spacing-3;
+        background: rgba($color-accent-purple, 0.12);
+        border: 1px solid rgba($color-accent-purple, 0.2);
+        border-radius: $radius-full;
+        color: $color-accent-purple;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-semibold;
+    }
+
+    &__tag {
+        color: $color-text-muted;
+        font-size: $font-size-xs;
+    }
+
+    &__arrow {
+        color: $color-text-muted;
+        font-size: $font-size-md;
+        transition: transform $transition-fast, color $transition-fast;
+    }
+
+    &:hover &__arrow {
+        color: $color-accent-blue;
+        transform: translateX(4px);
+    }
+}
+
+// --- Skeleton ---
+.skeleton {
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $spacing-5;
+
+        @include respond-to(tablet) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @include respond-to(laptop) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        @include respond-to(desktop) {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+
+    &__card {
+        height: 220px;
+        border-radius: $radius-lg;
+    }
+}
+
+// --- States ---
+.error,
+.empty {
+    @include flex-column;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-4;
+    padding: $spacing-16;
+    text-align: center;
+    color: $color-text-secondary;
+
+    &__icon {
+        font-size: 3rem;
+    }
+}
+
+.error {
+    &__retry {
+        @include btn-base;
+        padding: $spacing-3 $spacing-6;
+        background: rgba($color-accent-blue, 0.1);
+        border: 1px solid rgba($color-accent-blue, 0.3);
+        border-radius: $radius-md;
+        color: $color-accent-blue;
+        font-size: $font-size-sm;
+
+        &:hover {
+            background: rgba($color-accent-blue, 0.2);
+        }
+    }
+}
